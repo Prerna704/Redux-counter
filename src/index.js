@@ -1,17 +1,48 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+/**Provider ka matlab:
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+Ab poori app ko Redux ka access mil gaya
+
+*/
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+import { Provider } from "react-redux";
+import { store } from "./store";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
-  <React.StrictMode>
+  <Provider store={store}>
     <App />
-  </React.StrictMode>
+  </Provider>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+/**
+ * 
+ * Browser load
+   ↓
+index.js
+   ↓
+Provider (Redux connect)
+   ↓
+store.js (state ready)
+   ↓
+App.js
+   ↓
+Counter.jsx
+   ↓
+Button Click
+   ↓
+dispatch(action)
+   ↓
+counterSlice.js (logic)
+   ↓
+store update
+   ↓
+useSelector
+   ↓
+UI update
+
+ * 
+ */
